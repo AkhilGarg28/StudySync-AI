@@ -1,0 +1,2 @@
+export const formatDate = (date) => new Date(date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+export const timeAgo = (date) => { const diff = Date.now() - new Date(date); const mins = Math.floor(diff / 60000); const hrs = Math.floor(diff / 3600000); const days = Math.floor(diff / 86400000); if (mins < 60) return `${mins}m ago`; if (hrs < 24) return `${hrs}h ago`; return `${days}d ago`; };

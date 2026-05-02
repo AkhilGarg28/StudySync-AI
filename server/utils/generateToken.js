@@ -1,0 +1,1 @@
+const jwt=require('jsonwebtoken');const generateToken=(id,expiresIn='15m')=>jwt.sign({id},process.env.JWT_SECRET,{expiresIn});const generateRefreshToken=(id)=>jwt.sign({id},process.env.JWT_REFRESH_SECRET,{expiresIn:'7d'});const verifyToken=(token,secret=process.env.JWT_SECRET)=>jwt.verify(token,secret);module.exports={generateToken,generateRefreshToken,verifyToken};

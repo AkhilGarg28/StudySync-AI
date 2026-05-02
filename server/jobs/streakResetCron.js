@@ -1,0 +1,1 @@
+const cron=require('node-cron');const User=require('../models/User');cron.schedule('0 0 * * *',async()=>{try{const cutoff=new Date();cutoff.setDate(cutoff.getDate()-1);cutoff.setHours(23,59,59,999);await User.updateMany({lastStudyDate:{$lt:cutoff},streak:{$gt:0}},{$set:{streak:0}});}catch(err){console.error('Streak reset cron error:',err.message);}});
